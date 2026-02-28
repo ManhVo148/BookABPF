@@ -1,0 +1,116 @@
+﻿
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link href="~/css/manageCategory/maganecategory.css" rel="stylesheet" />
+<input type="hidden" id="Message" value="@Html.Raw(TempData["Message"])" />
+<h2>Thể loại</h2>
+<input type="checkbox" class="filterCheckbox" value="Văn học" /> Văn học
+<input type="checkbox" class="filterCheckbox" value="Khoa học" /> Khoa học
+<input type="checkbox" class="filterCheckbox" value="Kinh tế" /> Kinh tế
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#createCategoryModal">
+    Thêm danh mục
+</button>
+
+
+<table id="categoryTable" class="display">
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Mã thể loại</th>
+            <th>Tên thể loại</th>
+        </tr>
+    </thead>
+    <tbody>        
+    </tbody>
+</table>
+ 
+
+
+<div class="modal fade" id="createCategoryModal" tabindex="-1" role="dialog" aria-labelledby="createCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createCategoryModalLabel">Thêm thể loại mới</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createCategoryForm" asp-action="createcategory" asp-controller="manager" asp-route-id="" method="post">
+                    <div class="form-group">
+                        <label for="categoryName">Tên thể loại</label>
+                        <input type="text" id="categoryName" name="CategoryName" class="form-control" />
+                        <span id="categoryNameError" class="text-danger"></span>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save" value="Lưu" disabled>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+ 
+<div class="modal fade" id="editCategoryModal" tabindex="-1" role="dialog" aria-labelledby="editCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editCategoryModalLabel">Chỉnh sửa thể loại</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editCategoryForm" asp-action="editcategory" asp-controller="manager"  method="post">
+                    <input type="hidden" id="editCategoryID" name="categoryID" />
+                    <div class="form-group">
+                        <label for="editCategoryName">Tên thể loại</label>
+                        <input type="text" id="editCategoryName" name="categoryName" class="form-control" required />
+                        <span id="editCategoryNameError" class="text-danger"></span>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save" value="Lưu">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Xác nhận xóa thể loại</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa thể loại "<strong id="categoryName"></strong>" không?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                <form id="deleteCategoryForm" asp-action="deleteCategory" asp-controller="Manager" method="post">
+                    <input type="hidden" id="deleteCategoryID" name="id" value="" />
+                    <input type="submit" class="btn btn-primary btn-save" value="Xóa">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css" />
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+<script src="~/js/views/manager/managecategory.js"></script>
+
+

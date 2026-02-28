@@ -1,0 +1,133 @@
+﻿
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link href="~/css/managePublisher/managepublisher.css" rel="stylesheet" />
+
+<input type="hidden" id="Message" value="@Html.Raw(TempData["Message"])" />
+<h2>Nhà xuất bản</h2>
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#createPublisherModal">
+    Thêm nhà xuất bản
+</button>
+
+<table id="publisherTable" class="display">
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Mã nhà xuất bản</th>
+            <th>Tên nhà xuất bản</th>
+            <th>Địa chỉ</th>
+            <th>Số điện thoại</th>
+
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+
+
+<div class="modal fade" id="createPublisherModal" tabindex="-1" role="dialog" aria-labelledby="createPublisherModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createPublisherModalLabel">Thêm nhà xuất bản mới</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createPublisherForm" asp-action="CreatePublisher" asp-controller="Manager" method="post">
+                    <div class="form-group">
+                        <label for="publisherName">Tên nhà xuất bản</label>
+                        <input type="text" id="publisherName" name="PublisherName" class="form-control" />
+                        <span id="publisherNameError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="publisherAddress">Địa chỉ nhà xuất bản</label>
+                        <input type="text" id="publisherAddress" name="PublisherAdress" class="form-control" />
+                        <span id="publisherAddressError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="publisherPhone">Số điện thoại nhà xuất bản</label>
+                        <input type="text" id="publisherPhone" name="PublisherPhone" class="form-control" />
+                        <span id="publisherPhoneError" class="text-danger"></span>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save" value="Lưu" disabled>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="editPublisherModal" tabindex="-1" role="dialog" aria-labelledby="editPublisherModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editPublisherModalLabel">Chỉnh sửa nhà xuất bản</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editPublisherForm" asp-action="EditPublisher" asp-controller="Manager" method="post">
+                    <input type="hidden" id="editPublisherID" name="PublisherID" />
+                    <div class="form-group">
+                        <label for="editPublisherName">Tên nhà xuất bản</label>
+                        <input type="text" id="editPublisherName" name="PublisherName" class="form-control" />
+                        <span id="editPublisherNameError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPublisherAddress">Địa chỉ nhà xuất bản</label>
+                        <input type="text" id="editPublisherAddress" name="PublisherAddress" class="form-control" />
+                        <span id="editPublisherAddressError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPublisherPhone">Số điện thoại nhà xuất bản</label>
+                        <input type="text" id="editPublisherPhone" name="PublisherPhone" class="form-control" />
+                        <span id="editPublisherPhoneError" class="text-danger"></span>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save" value="Lưu">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Xác nhận xóa nhà xuất bản</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa nhà xuất bản "<strong id="delePublisherName"></strong>" không?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                <form id="deletePublisherForm" asp-action="delePublisher" asp-controller="Manager" method="post">
+                    <input type="hidden" id="deletePublisherID" name="id" value="" />
+                    <input type="submit" class="btn btn-primary btn-save" value="Xóa">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css" />
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+<script src="~/js/views/manager/managepublisher.js"></script>

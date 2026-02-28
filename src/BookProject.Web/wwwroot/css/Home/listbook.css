@@ -1,0 +1,28 @@
+﻿
+
+.list-contain {
+    display: flex;
+}
+
+.content-left {
+    margin-top: 25px;
+    width: 20%;
+}
+
+.content-right {
+    width: 80%;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.itemBook {
+    width: 120px;
+    height: 120px;
+    margin-left: 5px;
+    margin-top: 25px;
+}
+
+.category li {
+    list-style: none;
+}
+

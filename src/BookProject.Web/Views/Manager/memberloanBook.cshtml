@@ -1,0 +1,47 @@
+﻿@model BookProject.Model.MemberLoanBookModel
+@{
+    ViewData["Title"] = "userloanBook";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link href="~/css/managebook/managebook.css" rel="stylesheet" />
+<h1>Chi tiết mượn sách</h1>
+
+<p>Mã người dùng: @Model.Member.MemberID</p>
+    <p>Tên người mượn: @Model.Member.LastName</p>
+    <p>Email: @Model.Member.Email</p>
+    <p>Số điện thoại: @Model.Member.Phone</p>
+
+
+
+
+<table>
+    <thead>
+        <tr>
+            <th>Tên sách</th>
+            <th>Tên tác giả</th>
+            <th>Thể loại</th>
+            <th>Nhà xuất bản</th>
+            <th>Năm xuất bản</th>
+            <th>Hình ảnh</th>
+            <th>ISBN</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        @foreach (var book in Model.listBook)
+        { 
+            <tr>
+                <td>@book.Title</td>
+                <td>@book.Author.AuthorName</td>
+                <td>@book.Category.CategoryName</td>
+                <td>@book.Publisher.PublisherName</td>
+                <td>@book.YearPublished</td>
+                <td> <img src="~/@book.image" width="50px" ; height="50px" /></td>
+                <td>@book.ISBN</td>
+          
+            </tr>
+        }
+    </tbody>
+</table>
+

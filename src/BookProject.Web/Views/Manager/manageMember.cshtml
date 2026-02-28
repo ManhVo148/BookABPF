@@ -1,0 +1,230 @@
+﻿@using Microsoft.AspNetCore.Http
+ 
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link href="~/css/manageMember/managemember.css" rel="stylesheet" />
+
+<input type="hidden" id="Message" value="@Html.Raw(TempData["Message"])" />
+<h2>Người dùng</h2>
+ 
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#createMemberModal">
+    Thêm người dùng
+</button>
+ 
+<table id="memberTable" class="display">
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Mã người dùng</th>
+            <th>Họ</th>
+            <th>Tên</th>
+            <th>Email</th>
+            <th>Số điện thoại</th>
+            <th>Địa chỉ</th>
+            <th>Mật khẩu</th>
+            <th>Mã quyền hạn</th>
+            <th>Quyền hạn</th>
+            <th>Số sách đang mượn</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+
+
+@inject IHttpContextAccessor HttpContextAccessor
+@{
+    var role = HttpContextAccessor.HttpContext.Session.GetString("Role");
+}
+
+<div class="modal fade" id="createMemberModal" tabindex="-1" role="dialog" aria-labelledby="createMemberModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="createMemberModalLabel">Thêm thành viên mới</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="createMemberForm" asp-action="CreateMember" asp-controller="Manager" method="post">
+                    <div class="form-group">
+                        <label for="firstName">Tên</label>
+                        <input type="text" id="firstName" name="FirstName" class="form-control" />
+                        <span id="firstNameError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Họ</label>
+                        <input type="text" id="lastName" name="LastName" class="form-control" />
+                        <span id="lastNameError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Địa chỉ</label>
+                        <input type="text" id="address" name="Address" class="form-control" />
+                        <span id="addressError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Số điện thoại</label>
+                        <input type="text" id="phone" name="Phone" class="form-control" />
+                        <span id="phoneError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="Email" class="form-control" />
+                        <span id="emailError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Mật khẩu</label>
+                        <input type="password" id="password" name="Password" class="form-control" />
+                        <span id="passwordError" class="text-danger"></span>
+                    </div>
+                    @if (role == "Admin")
+                    {
+                        <div class="form-group">
+                            <label>Quyền hạn</label>
+                            <select  name="MemberRoleID" required asp-items="@(new SelectList(ViewBag.listRole, "MemberRoleID", "RoleName"))">
+                                <option value="">Chọn quyền hạn</option>
+                            </select>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label>Quyền hạn</label>
+                            <select  name="MemberRoleID" required asp-items="@(new SelectList(ViewBag.listRoleMU, "MemberRoleID", "RoleName"))">
+                                <option value="">Chọn quyền hạn</option>
+                            </select>
+                        </div>
+                    }
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save" value="Lưu" disabled>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="editMemberModal" tabindex="-1" role="dialog" aria-labelledby="editMemberModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editMemberModalLabel">Chỉnh sửa thành viên</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editMemberForm" asp-action="EditMember" asp-controller="Manager" method="post">
+                    <input type="hidden" id="editMemberID" name="MemberID" />
+                    <div class="form-group">
+                        <label for="editFirstName">Tên</label>
+                        <input type="text" id="editFirstName" name="FirstName" class="form-control" />
+                        <span id="editFirstNameError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLastName">Họ</label>
+                        <input type="text" id="editLastName" name="LastName" class="form-control" />
+                        <span id="editLastNameError" class="text-danger"></span>
+                    </div> 
+                    <div class="form-group">
+                        <label for="editAddress">Địa chỉ</label>
+                        <input type="text" id="editAddress" name="Address" class="form-control" />
+                        <span id="editAddressError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPhone">Số điện thoại</label>
+                        <input type="text" id="editPhone" name="Phone" class="form-control" />
+                        <span id="editPhoneError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editEmail">Email</label>
+                        <input type="email" id="editEmail" name="Email" class="form-control" />
+                        <span id="editEmailError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPassword">Mật khẩu</label>
+                        <input type="password" id="editPassword" name="Password" class="form-control" />
+                        <span id="editPasswordError" class="text-danger"></span>
+                    </div>
+                    @if (role == "Admin")
+                    {
+                        <div class="form-group">
+                            <label for="editMemberRoleID">Quyền hạn</label>
+                            <select id="editMemberRoleID" name="MemberRoleID" class="form-control">
+                                <option value="">Chọn quyền hạn</option>
+                                @foreach (var item in ViewBag.listRole)
+                                {
+                                    <option value="@item.MemberRoleID">
+                                        @item.RoleName
+                                    </option>
+                                }
+                            </select>
+                            <span id="MemberRoleIDError" class="text-danger"></span>
+                        </div>
+
+                    }
+                    else
+                    {
+                        <div class="form-group">
+                            <label for="editMemberRoleID">Quyền hạn</label>
+                            <select id="editMemberRoleID" name="MemberRoleID" class="form-control">
+                                <option value="">Chọn quyền hạn</option>
+                                @foreach (var item in ViewBag.listRoleMU)
+                                {
+                                    <option value="@item.MemberRoleID">
+                                        @item.RoleName
+                                    </option>
+                                }
+                            </select>
+                            <span id="MemberRoleIDError" class="text-danger"></span>
+                        </div>
+                    }
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save" value="Lưu">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Xác nhận xóa người dùng</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa người dùng có Email: "<strong id="deleteEmail"></strong>" không?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Hủy</button>
+                <form id="deleteMemberForm" asp-action="deleteMember" asp-controller="Manager" method="post">
+                    <input type="hidden" id="deleteMemberID" name="id" value="" />
+                    <input type="submit" class="btn btn-primary btn-save" value="Xóa">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css" />
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+<script src="~/js/views/manager/managemember.js"></script>

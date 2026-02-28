@@ -1,0 +1,41 @@
+﻿@model BookProject.Model.PaginatedList<BookProject.Application.Shared.Books.DTO.LoanDTO.ListLoanPaginatedViewDto>
+@{
+    ViewData["Title"] = "listLoanBook";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/home/listloanbook.css" rel="stylesheet" />
+
+@{
+    var currentTime = DateTime.Now;
+}
+
+@TempData["error"]
+<div class="loan-container">
+    @foreach (var item in Model)
+    {
+        <div class="loan-item">
+            <p class="book-title">Tên sách: @item.loanDTO.Book.Title</p>
+            <p class="book-author">Tác giả: @item.loanDTO.Book.Author.AuthorName</p>
+            <img class="book-image" src="~/@item.loanDTO.Book.image" alt="@item.loanDTO.Book.Title" />
+            <p class="book-category">Thể loại: @item.loanDTO.Book.Category.CategoryName</p>
+            <p class="loan-date">Ngày mượn: @item.loanDTO.LoanDate</p>
+            @if (item.loanDTO.ReturnDate < currentTime)
+            {
+                <p class="return-date" style="color:red">Quá hạn</p>
+            }
+            <p class="return-date">Ngày trả: @item.loanDTO.ReturnDate</p>
+            @if (item.loanDTO.acceptLoan == false)
+            {
+                <p class="loan-status pending">Đang chờ duyệt</p>
+            }
+            else
+            {
+                <p class="loan-status approved">Đã duyệt</p>
+
+                <p class="loan-status status">Chưa trả</p>
+            }
+        </div>
+    }
+</div>
+

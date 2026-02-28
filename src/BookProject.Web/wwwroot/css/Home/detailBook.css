@@ -1,0 +1,21 @@
+﻿
+.book-details {
+    background-color: #f8f9fa;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.book-image {
+    max-width: 250px;
+    height: auto;
+    border-radius: 10px;
+}
+
+.book-details-content {
+    margin-left: 20px;
+}
+
+.action-links a {
+    margin-right: 10px;
+}
+

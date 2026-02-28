@@ -1,0 +1,31 @@
+﻿
+@{
+    ViewData["Title"] = "View";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+<script src="~/js/views/admin/index.js"></script>
+
+<link href="~/css/admin/index.css" rel="stylesheet" />
+<input type="hidden" id="Message" value="@Html.Raw(TempData["Message"])" />
+
+
+<div class="container">
+    <div class="stat">
+        Tống số lượng sách: <span>@ViewBag.quantityBook</span>
+    </div>
+    <div class="stat">
+        Sách đang cho mượn: <span>@ViewBag.chuatra</span>
+    </div>
+    <div class="stat">
+        Sách có sẵn: <span>@ViewBag.availableBook</span>
+    </div>
+    <div class="stat">
+        Tổng số lượng thể loại: <span>@ViewBag.listCate</span>
+    </div>
+    <div class="stat">
+        Tổng số lượng tác giả: <span>@ViewBag.listAuthor</span>
+    </div>
+    <div class="stat">
+        Tổng số lượng nhà xuất bản: <span>@ViewBag.listPublisher</span>
+    </div>
+</div>

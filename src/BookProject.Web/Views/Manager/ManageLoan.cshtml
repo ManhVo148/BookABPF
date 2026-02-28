@@ -1,0 +1,142 @@
+﻿@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<link href="~/css/manageloan/manageloan.css" rel="stylesheet" />
+
+<input type="hidden" id="Message" value="@Html.Raw(TempData["Message"])" />
+<h2>Phiếu mượn sách</h2>
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addLoanModal">
+    Thêm phiếu
+</button>
+
+<table id="loanTable" class="display">
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Mã mượn sách</th>
+            <th>Tên sách</th>
+            <th>Hình ảnh</th>
+            <th>Mã người mượn</th>
+            <th>Tên người mượn</th>
+            <th>Ngày mượn</th>
+            <th>Ngày trả</th>
+            <th>Trạng thái</th>
+        </tr>
+    </thead>
+    <tbody>
+    </tbody>
+</table>
+
+
+
+<div class="modal fade" id="addLoanModal" tabindex="-1" role="dialog" aria-labelledby="addLoanModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addLoanModalLabel">Thêm phiếu mới</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addLoanForm" asp-action="CreateLoan" asp-controller="Manager" method="post">
+                    <div class="form-group">
+                        <label for="MemberID">Mã người dùng</label>
+                        <input type="text" id="MemberID" name="MemberID" class="form-control" required />
+                        <span id="MemberIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="BookID">Danh mục</label>
+                        <select id="BookID" name="BookID" class="form-control" required>
+                            <option value="">Chọn sách</option>
+                            @foreach (var book in ViewBag.listBook)
+                            {
+                                <option value="@book.BookDTO.BookID">@book.BookDTO.Title</option>
+                            }
+                        </select>
+                        <span id="BookIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="LoanDate">Ngày mượn</label>
+                        <input type="datetime-local" id="LoanDate" name="LoanDate" class="form-control" value="" required />
+                        <span id="LoanDateError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="ReturnDate">Ngày trả</label>
+                        <input type="datetime-local" id="ReturnDate" name="ReturnDate" class="form-control" required />
+                        <span id="ReturnDateError" class="text-danger"></span>
+                    </div>
+                  
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary" value="Lưu"></input>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="editLoanModal" tabindex="-1" role="dialog" aria-labelledby="editLoanModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editLoanModalLabel">Chỉnh sửa phiếu mượn</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editLoanForm" asp-action="EditLoan" asp-controller="Manager" method="post">
+                    <input type="hidden" id="editLoanID" name="LoanID" />
+                    <div class="form-group">
+                        <label for="editMemberID">Mã người dùng</label>
+                        <input type="text" id="editMemberID" name="MemberID" class="form-control" readonly />
+                        <span id="editMemberIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editBookID">Danh mục</label>
+                        <select id="editBookID" name="BookID" class="form-control" required>
+                            <option value="" >Chọn sách</option>
+                            @foreach (var book in ViewBag.listBook)
+                            {
+                                <option value="@book.BookDTO.BookID" >@book.BookDTO.Title</option>
+                            }
+                        </select>
+                        <span id="editBookIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editLoanDate">Ngày mượn</label>
+                        <input type="datetime-local" id="editLoanDate" name="LoanDate" class="form-control" readonly />
+                        <span id="editLoanDateError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editReturnDate">Ngày trả</label>
+                        <input type="datetime-local" id="editReturnDate" name="ReturnDate" class="form-control"  />
+                        <span id="editReturnDateError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editStatus">Trạng thái</label>
+                        <select id="editStatus" name="status" class="form-control" required>
+                            <option value="false">Đang mượn</option>
+                            <option value="true">Đã trả</option>
+                        </select>
+                        <span id="editStatusError" class="text-danger"></span>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save" value="Lưu"></input>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css" />
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+<script src="~/js/views/manager/manageloan.js"></script>

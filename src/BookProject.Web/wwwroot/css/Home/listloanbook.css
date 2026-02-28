@@ -1,0 +1,54 @@
+﻿
+.loan-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.loan-item {
+    border: 1px solid #ccc;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    flex: 1 1 300px;
+    max-width: 300px;
+    .book-title
+
+{
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.book-author,
+.book-category,
+.loan-date,
+.return-date {
+    margin: 5px 0;
+}
+
+.book-image {
+    width: 100px;
+    height: auto;
+    margin: 10px 0;
+    display: block;
+}
+
+.loan-status {
+    font-weight: bold;
+    padding: 5px;
+    border-radius: 3px;
+}
+
+    .loan-status.pending {
+        color: #ff9900;
+    }
+
+    .loan-status.approved {
+        color: #009900;
+    }
+
+    .loan-status.status {
+        color: #ff9900;
+    }
+ 

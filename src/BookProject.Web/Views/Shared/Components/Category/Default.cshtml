@@ -1,0 +1,27 @@
+﻿@model IEnumerable<BookProject.Model.Category>
+
+<div class="category">
+    <li><a href="/home/listbook">Tất cả</a></li>
+    @foreach (var item in Model)
+    {
+          <li>
+
+
+            <a asp-action="listbook" asp-controller="Home" asp-route-id="@item.CategoryId">@item.CategoryName (@item.Books.Count())</a>
+
+        </li>
+
+    }
+</div>
+
+
+
+
+
+
+
+
+
+
+
+

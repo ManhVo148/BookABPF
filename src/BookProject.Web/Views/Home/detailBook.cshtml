@@ -1,0 +1,81 @@
+﻿@model BookProject.Web.Models.Books.BookViewModel
+@{
+    ViewData["Title"] = "DetailBooks";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/home/detailBook.css" rel="stylesheet" />
+@section scripts
+{
+    <environment names="Development">
+        <script src="~/js/views/home/detailBook.js"></script>
+    </environment>
+
+    <environment names="Staging,Production">
+        <script src="~/js/views/home/index.min.js"></script>
+    </environment>
+}
+<input type="hidden" id="Message" value="@Html.Raw(TempData["Message"])" />
+
+<div class="container">
+    <h1 class="my-4">@Model.Title</h1>
+    <div class="row">
+        <div class="col-md-4">
+            <img src="~/@Model.image" class="book-image" alt="Book Image">
+        </div>
+        <div class="col-md-8">
+            <div class="book-details">
+                <p>@Model.Description</p>
+                <dl class="row">
+                    <dt class="col-sm-3">
+                        Thể loại
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Model.Category.CategoryName
+                    </dd>
+                    <dt class="col-sm-3">
+                        Tác giả
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Model.Author.AuthorName
+                    </dd>
+                    <dt class="col-sm-3">
+                        Nhà xuất bản
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Model.Publisher.PublisherName
+                    </dd>
+                    <dt class="col-sm-3">
+                        ISBN
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Model.ISBN
+                    </dd>
+                    <dt class="col-sm-3">
+                        Số lượng
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Model.Quantity
+                    </dd>
+                    <dt class="col-sm-3">
+                        Năm xuất bản
+                    </dt>
+                    <dd class="col-sm-9">
+                        @Model.YearPublished
+                    </dd>
+                </dl>
+            </div>
+        </div>
+    </div>
+    <form id="updateDatesForm" asp-action="svLoanBook" asp-controller="home" method="post">
+        <div class="form-group">
+            <label for="loanDate">Ngày mượn</label>
+            <input type="datetime-local" class="form-control" id="loanDate" name="loanDate">
+        </div>
+        <div class="form-group">
+            <label for="returnDate">Ngày trả</label>
+            <input type="datetime-local" class="form-control" id="returnDate" name="returnDate">
+        </div>
+        <button type="submit" class="btn btn-primary">Mượn sách</button>
+    </form>
+</div>

@@ -1,0 +1,45 @@
+﻿@model IEnumerable<BookProject.Model.LogActionBook>
+@{
+    ViewData["Title"] = "logHistory";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Lịch sử chỉnh sửa</h1>
+
+<style>
+    .log-item {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        background-color: #f9f9f9;
+    }
+
+    .log-id, .log-name-action, .log-name-table, .log-name-user, .log-role-user, .log-create {
+        margin-bottom: 5px;
+    }
+
+    .log-data-json {
+        white-space: pre; /* preserves formatting */
+        background-color: #e8e8e8;
+        padding: 10px;
+        border-radius: 3px;
+        overflow: auto;
+    }
+</style>
+
+@foreach (var item in Model)
+{
+    
+    <div class="log-item">
+        <div class="log-id">Mã chỉnh sửa: @item.LogId</div>
+        <div class="log-name-action">Loại hành động: @item.nameActionLog</div>
+        <div class="log-name-table">Tên bảng: @item.nameTable</div>
+        <div class="log-name-user">Tên người chỉnh sửa: @item.nameUser</div>
+        <div class="log-role-user">Quyền hạn: @item.roleUser</div>   
+        <div class="log-create">Ngày chỉnh sửa: @item.createLog</div>
+        <div class="log-data-json">Nội dung chỉnh sửa: @item.DataJson</div>
+    
+    </div>
+    
+}

@@ -1,0 +1,255 @@
+﻿
+@{
+
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}  
+
+
+<h2>Sách</h2>
+
+<div>
+    <label for="startYear">Start Year:</label>
+    <input type="number" id="startYear" name="startYear" placeholder="YYYY">
+
+    <label for="endYear">End Year:</label>
+    <input type="number" id="endYear" name="endYear" placeholder="YYYY">
+</div>
+
+
+<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#addBookModal">
+    Thêm sách
+</button>
+<table id="bookTable" class="display">
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Mã sách</th>
+            <th>Tên sách</th>
+            <th>Mô tả</th>
+            <th>Thể loại</th>
+            <th>Tên tác giả</th>
+            <th>Nhà xuất bản</th>
+            <th>ISBN</th>
+            <th>Năm xuất bản</th>
+            <th>Hình ảnh</th>
+            <th>Số lượng sách</th>
+        </tr>
+    </thead>
+    <tbody>
+  
+    </tbody>
+</table>
+
+<div class="modal fade" id="addBookModal" tabindex="-1" role="dialog" aria-labelledby="addBookModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addBookModalLabel">Thêm sách mới</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>    
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="addBookForm" asp-action="createBook" asp-controller="manager" method="post" enctype="multipart/form-data">
+                    <div class="form-group">
+                        <label for="bookTitle">Tiêu đề</label>
+                        <input type="text" id="bookTitle" name="bookTitle" class="form-control" />
+                        <span id="bookTitleError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">Mô tả</label>
+                        <textarea id="description" name="description" class="form-control"></textarea>
+                        <span id="descriptionError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="quantity">Số lượng sách</label>
+                        <input type="number" id="quantity" name="quantity" class="form-control" />
+                        <span id="quantityError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="imageFile">Hình ảnh</label>
+                        <input type="file" id="imageFile" name="imageFile" required class="form-control-file" />
+                        <span id="imageFileError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="AuthorID">Tên tác giả</label>
+                        <select id="AuthorID" name="AuthorID" class="form-control">
+                            <option value="">Chọn tác giả</option>
+                            @foreach (var author in ViewBag.listAuthor)
+                            {
+                                <option value="@author.authorDTO.AuthorId">
+                                    @author.authorDTO.AuthorName
+                                </option>
+                            }
+                        </select>
+                        <span id="AuthorIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="categoryID">Thể loại</label>
+                        <select id="categoryID" name="categoryID" class="form-control">
+                            <option value="">Chọn thể loại</option>
+                            @foreach (var category in ViewBag.listCategory)
+                            {
+                                <option value="@category.categoryDTO.CategoryId">
+                                    @category.categoryDTO.CategoryName
+                                </option>
+                            }
+                        </select>
+                        <span id="categoryIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="PublisherID">Nhà xuất bản</label>
+                        <select id="PublisherID" name="PublisherID" class="form-control">
+                            <option value="">Chọn nhà xuất bản</option>
+                            @foreach (var publisher in ViewBag.listPublisher)
+                            {
+                                <option value="@publisher.publisherDTO.PublisherId">
+                                    @publisher.publisherDTO.PublisherName
+                                </option>
+                            }
+                        </select>
+                        <span id="PublisherIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="YearPublished">Năm xuất bản</label>
+                        <input type="number" id="YearPublished" name="YearPublished" class="form-control" />
+                        <span id="YearPublishedError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="ISBN">ISBN</label>
+                        <input type="text" id="ISBN" name="ISBN" class="form-control" />
+                        <span id="ISBNError" class="text-danger"></span>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save"  value="Lưu">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="editBookModal" tabindex="-1" role="dialog" aria-labelledby="editBookModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editBookModalLabel">Chỉnh sửa sách</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="editBookForm" asp-action="editbook" asp-controller="manager" method="post" enctype="multipart/form-data">
+                    <input type="hidden" id="editBookID" name="BookID" />
+                    <div class="form-group">
+                        <label for="editBookTitle">Tiêu đề</label>
+                        <input type="text" id="editBookTitle" name="BookTitle" class="form-control" />
+                        <span id="editBookTitleError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editDescription">Mô tả</label>
+                        <textarea id="editDescription" name="Description" class="form-control"></textarea>
+                        <span id="editDescriptionError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editQuantity">Số lượng sách</label>
+                        <input type="number" id="editQuantity" name="Quantity" class="form-control" />
+                        <span id="editQuantityError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editImageFile">Hình ảnh</label>
+                        <input type="file" id="editImageFile" name="ImageFile" class="form-control-file" />
+                        <span id="editImageFileError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editAuthorID">Tên tác giả</label>
+                        <select id="editAuthorID" name="AuthorID" required class="form-control">
+                            <option value="">Chọn tác giả</option>
+                            @foreach (var author in ViewBag.listAuthor)
+                            {
+                                <option value="@author.authorDTO.AuthorId">
+                                    @author.authorDTO.AuthorName
+                                </option>
+                            }
+                        </select>
+                        <span id="editAuthorIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editCategoryID">Thể loại</label>
+                        <select id="editCategoryID" name="CategoryID" required class="form-control">
+                            <option value="">Chọn thể loại</option>
+                            @foreach (var category in ViewBag.listCategory)
+                            {
+                                <option value="@category.categoryDTO.CategoryId">
+                                    @category.categoryDTO.CategoryName
+                                </option>
+                            }
+                        </select>
+                        <span id="editCategoryIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editPublisherID">Nhà xuất bản</label>
+                        <select id="editPublisherID" name="PublisherID" required class="form-control">
+                            <option value="">Chọn nhà xuất bản</option>
+                            @foreach (var publisher in ViewBag.listPublisher)
+                            {
+                                <option value="@publisher.publisherDTO.PublisherId">
+                                    @publisher.publisherDTO.PublisherName
+                                </option>
+                            }
+                        </select>
+                        <span id="editPublisherIDError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editYearPublished">Năm xuất bản</label>
+                        <input type="number" id="editYearPublished" name="YearPublished" class="form-control" />
+                        <span id="editYearPublishedError" class="text-danger"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="editISBN">ISBN</label>
+                        <input type="text" id="editISBN" name="ISBN" class="form-control" />
+                        <span id="editISBNError" class="text-danger"></span>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" id="closeeditbook">Đóng</button>
+                        <input type="submit" class="btn btn-primary btn-save" value="Lưu">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="modal fade" id="deleteModal" tabindex="-1" role="dialog" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteModalLabel">Xác nhận xóa sách</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p>Bạn có chắc chắn muốn xóa sách "<strong id="deleteBookName"></strong>" không?</p>
+            </div>      
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="closedelebook" >Hủy</button>
+                <form id="deleteBookForm" asp-action="deleteBook" asp-controller="Manager" method="post">
+                    <input type="hidden" id="deleteBookID" name="id" value="" />
+                    <input type="submit" class="btn btn-primary btn-save" value="Xóa">
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css" />
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+<script src="~/js/views/manager/managebook.js"></script>
+

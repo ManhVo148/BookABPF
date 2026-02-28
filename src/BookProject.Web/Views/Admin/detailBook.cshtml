@@ -1,0 +1,61 @@
+﻿@model BookProject.Application.Shared.Books.DTO.BookDTO.GetBookViewDto
+
+@{
+    ViewData["Title"] = "detailBook";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/css/home/detailBook.css" rel="stylesheet" />
+@section scripts
+    {
+    <environment names="Development">
+        <script src="~/js/views/home/detailBook.js"></script>
+
+    </environment>
+
+    <environment names="Staging,Production">
+        <script src="~/js/views/home/index.min.js"></script>
+    </environment>
+}
+<input type="hidden" id="Message" value="@Html.Raw(TempData["Message"])" />
+
+@{
+    var currentDate = DateTime.Now.ToString("yyyy-MM-ddTHH:mm");
+
+}
+
+<div class="detailBook">
+    <div class="detailBook-left">
+        <img src="~/@Model.BookDTO.image" style="width:250px; height:350px;"/>
+    
+    </div>
+    <div class="detailBook-right">
+        <h3>@Model.BookDTO.Title</h3>
+        <p>Mô tả: @Model.BookDTO.description</p>
+        <p>Thể loại: @Model.BookDTO.Category.CategoryName</p>
+        <p>Tác giả: @Model.BookDTO.Author.AuthorName</p>
+        <p>Nhà xuất bản: @Model.BookDTO.Publisher.PublisherName</p>
+        <p>Mã IBSN: @Model.BookDTO.ISBN</p>
+        <p>Số lượng sách: @Model.BookDTO.quantity</p>
+        <p>Năm xuất bản: @Model.BookDTO.YearPublished</p>
+    </div>
+</div>
+
+<form asp-action="svLoanBook" asp-controller="home" method="post">
+    <div>
+        <label>Ngày mượn</label>
+        <input type="datetime-local" class="form-control" name="loanDate" value="@currentDate" required id="loanDate" />
+    </div>
+
+    <div class="form-group">
+        <label>Ngày trả</label>
+        <input type="datetime-local" class="form-control" name="returnDate" value="" required id="returnDate" />
+
+    </div>
+
+
+    <input type="submit" value="Mượn sách"/>
+</form>
+
+
+
